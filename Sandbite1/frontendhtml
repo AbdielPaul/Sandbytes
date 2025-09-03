@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>CulturePulse Chatbot</title>
+  <link rel="stylesheet" href="frontendcss.css" />
+</head>
+<body>
+  <div class="chat-container">
+    <!-- Sidebar controls -->
+    <aside class="sidebar">
+      <h2>CulturePulse</h2>
+      
+      <!-- Chat List -->
+      <div class="chat-list">
+        <button id="new-chat-btn" class="new-chat-btn">+ New Chat</button>
+        <div id="chat-sessions" class="chat-sessions">
+          <!-- Chat sessions will be added here dynamically -->
+        </div>
+      </div>
+      
+      <!-- Bot Configuration -->
+      <div class="bot-config" id="bot-config" style="display: none;">
+        <h3>Edit Bot</h3>
+        <div class="controls">
+          <label>
+            Bot Name
+            <input type="text" id="bot-name" placeholder="Enter bot name" />
+          </label>
+          <label>
+            Emotion
+            <select id="emotion-select">
+              <option value="Empowered">Empowered</option>
+              <option value="Calm">Calm</option>
+              <option value="Hopeful">Hopeful</option>
+              <option value="Anxious">Anxious</option>
+              <option value="Excited">Excited</option>
+              <option value="Nostalgic">Nostalgic</option>
+            </select>
+          </label>
+          <label>
+            Platform
+            <select id="platform-select">
+              <option value="Instagram">Instagram</option>
+              <option value="WeChat">WeChat</option>
+              <option value="TikTok">TikTok</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Twitter">Twitter</option>
+              <option value="Facebook">Facebook</option>
+            </select>
+          </label>
+          <label>
+            Personality
+            <textarea id="bot-personality" placeholder="Describe the bot's personality and behavior..."></textarea>
+          </label>
+          <button id="start-chat">Start Chat</button>
+          <button id="save-bot" class="secondary-btn">Save Bot</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chat window -->
+    <section class="chat-window">
+      <header class="chat-header">
+        <img src="avatar.png" alt="Bot" class="bot-avatar" />
+        <div class="chat-info">
+          <h3 id="chat-title">Select or Create a Chat</h3>
+          <span id="chat-subtitle">Choose from the sidebar to get started</span>
+        </div>
+        <button id="edit-bot-btn" class="edit-btn" style="display: none;">⚙️</button>
+      </header>
+
+      <main id="chat-body" class="chat-body">
+        <div class="welcome-screen">
+          <div class="welcome-content">
+            <h2>Welcome to CulturePulse</h2>
+            <p>Your intelligent marketing assistant</p>
+            <div class="welcome-actions">
+              <button class="welcome-btn" onclick="document.getElementById('new-chat-btn').click()">
+                🚀 Start New Chat
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="chat-input">
+        <input id="user-input" type="text" placeholder="Type your message…" disabled />
+        <button id="send-btn" disabled>Send</button>
+      </footer>
+    </section>
+  </div>
+
+  <script src="frontend.js"></script>
+</body>
+</html>
